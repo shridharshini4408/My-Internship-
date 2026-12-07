@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete example of HTML tags">
+  <title>HTML Tags - Links to SEO</title>
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="preload" href="style.css" as="style">
+  <script src="app.js" defer></script>
+  <style>
+    table, th, td { border: 1px solid black; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 8px; }
+    .mytestbtn { background-color: green; color: white; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>HTML Tags Demo</h1>
+  <nav>
+    <a href="https://www.google.com" target="_blank">Google (new tab)</a> |
+    <a href="#tables" target="_self">Go to Tables</a>
+  </nav>
+</header>
+<main>
+<section id="links">
+  <h2>HTML Links</h2>
+  <p>Visit <a href="https://www.google.com" target="_blank">Google</a></p>
+</section>
+<section id="images">
+  <h2>HTML Images and Image Map</h2>
+  <img src="workplace.jpg" alt="Workplace" usemap="#workmap"
+       style="width:400px;height:250px;" loading="lazy">
+  <map name="workmap">
+    <area shape="rect" coords="34,44,270,350" alt="Computer" href="computer.htm">
+    <area shape="circle" coords="337,300,44" alt="Phone" href="phone.htm">
+  </map>
+</section>
+<section id="tables">
+  <h2>HTML Tables</h2>
+  <table style="width:100%">
+    <tr><th>Name</th><th colspan="2">Marks</th></tr>
+    <tr><td rowspan="2">Arun</td><td>Maths</td><td>90</td></tr>
+    <tr><td>Science</td><td>85</td></tr>
+  </table>
+</section>
+<section id="lists">
+  <h2>HTML Lists</h2>
+  <ul><li>HTML</li><li>CSS</li></ul>
+  <ol><li>Apple</li><li>Mango</li></ol>
+  <dl>
+    <dt>HTML</dt><dd>Markup language</dd>
+    <dt>CSS</dt><dd>Styling language</dd>
+  </dl>
+</section>
+<section id="block-inline">
+  <h2>Block and Inline Elements</h2>
+  <div style="width:300px; margin:auto;">
+    <p>This is a <span style="color:red;">span</span> inside a div.</p>
+  </div>
+</section>
+<section id="buttons">
+  <h2>HTML Buttons</h2>
+  <button>Click Me</button>
+  <button class="mytestbtn">Green Button</button>
+  <button disabled>Disabled Button</button>
+  <button onclick="alert('Hello!')">Alert</button>
+  <button type="button">Normal</button>
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</section>
+<section id="computer-code">
+  <h2>Computer Code Elements</h2>
+  <p>Press <kbd>Ctrl + S</kbd> to save.</p>
+  <p><samp>File not found.<br>Press F1 to continue</samp></p>
+  <pre><code>
+x = 5;
+y = 6;
+z = x + y;
+  </code></pre>
+  <p>Area of triangle = 1/2 x <var>b</var> x <var>h</var></p>
+</section>
+<article>
+  <h2>Blog Post</h2>
+  <p>An article is independent, self-contained content.</p>
+</article>
+<aside>
+  <p>Related links (sidebar content)</p>
+</aside>
+<figure>
+  <img src="flower.jpg" alt="Pink Flower" width="200" height="150">
+  <figcaption>Fig 1: A beautiful pink flower</figcaption>
+</figure>
+<details>
+  <summary>Click to see more</summary>
+  <p>These details can be opened and closed.</p>
+</details>
+<p>Entities: &copy; &lt;tag&gt; &#65; &#66; &#67; &#128516;</p>
+<iframe src="https://www.youtube.com/embed/video_id"
+        title="Intro video" loading="lazy"></iframe>
+</main>
+<footer>
+  <p>&copy; 2026 My Website - Contact: john@example.com</p>
+</footer>
+</body>
+</html>
