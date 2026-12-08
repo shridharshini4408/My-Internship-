@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS - All Notes in One Code</title>
+
+<!-- EXTERNAL CSS (slide 7): in a real project you would write this instead of the <style> below -->
+<!-- <link rel="stylesheet" href="styles.css"> -->
+
+<!-- INTERNAL CSS (slides 4 and 6): <style> inside <head> -->
+<style>
+/* ---------- CSS SYNTAX (slide 3): selector { property: value; } ---------- */
+body {
+  background-color: powderblue;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+h1 { color: blue; }
+h2 { color: darkred; margin-top: 40px; }
+p  { color: black; }
+/* ---------- BORDER STYLE, WIDTH, COLOR (slides 8 to 14) ---------- */
+.b p { padding: 10px; border-width: 5px; border-color: red; }
+.dotted  { border-style: dotted; }
+.dashed  { border-style: dashed; }
+.solid   { border-style: solid; }
+.double  { border-style: double; }
+.groove  { border-style: groove; }
+.ridge   { border-style: ridge; }
+.inset   { border-style: inset; }
+.outset  { border-style: outset; }
+.none    { border-style: none; }
+.hidden  { border-style: hidden; }
+
+/* Different colour for each side: top right bottom left (slide 14) */
+.sides {
+  border-style: solid;
+  border-width: 8px;
+  border-color: red green blue orange;
+  padding: 10px;
+}
+/* ---------- INDIVIDUAL SIDES, SHORTHAND, ROUNDED (slide 15) ---------- */
+.individual {
+  padding: 10px;
+  border-top-style: solid;
+  border-right-style: dashed;
+  border-bottom-style: dotted;
+  border-left-style: double;
+  border-width: 4px;
+}
+.shorthand { border: 3px solid red; padding: 10px; }  /* width style color */
+.rounded   { border: 2px solid blue; padding: 10px; border-radius: 5px; }
+
+/* ---------- MARGIN (slides 16 to 18) ---------- */
+.wrap { background: lightgray; display: inline-block; }
+.margin-box {
+  border: 2px solid blue;
+  background: lightcyan;
+  padding: 10px;
+  margin: 25px 50px 75px 100px;   /* top right bottom left */
+}
+/* Margin collapse: gap between h3 and h4 is 50px, NOT 70px */
+.collapse1 { margin: 0 0 50px 0; background: lightcyan; }
+.collapse2 { margin: 20px 0 0 0; background: moccasin; }
+
+/* ---------- PADDING and BOX-SIZING (slides 18 to 20) ---------- */
+.pad-content {
+  width: 300px;
+  padding: 25px 50px 75px 100px;   /* top right bottom left */
+  border: 5px solid blue;
+  background: lightyellow;
+  box-sizing: content-box;         /* default: total width becomes larger than 300px */
+}
+.pad-border {
+  width: 300px;
+  padding: 25px 50px 75px 100px;
+  border: 5px solid blue;
+  background: lightgreen;
+  box-sizing: border-box;          /* total width stays 300px */
+}
+/* ---------- ROUNDED CORNERS (slides 21 to 23) ---------- */
+.r1 { border-radius: 25px; }
+.r2 { border-radius: 15px 50px 30px 5px; }   /* TL TR BR BL */
+.r3 { border-radius: 50px / 25px; }          /* elliptical: horizontal / vertical */
+.r4 { border-radius: 50%; }                  /* oval for a rectangle */
+.circle { width: 150px; height: 150px; border-radius: 50%; }  /* circle for a square */
+.r1, .r2, .r3, .r4, .circle {
+  background: tomato; color: white; padding: 20px;
+  width: 200px; text-align: center; margin: 10px 0;
+}
+.circle { width: 110px; height: 110px; line-height: 110px; padding: 20px; }
+/* ---------- GRADIENTS (slides 24 to 31) ---------- */
+.grad { height: 120px; margin: 10px 0; border: 1px solid gray; }
+.lin-down  { background-image: linear-gradient(red, yellow); }
+.lin-up    { background-image: linear-gradient(to top, red, yellow); }
+.lin-right { background-image: linear-gradient(to right, red, yellow); }
+.lin-diag  { background-image: linear-gradient(to bottom right, red, yellow); }
+.lin-angle { background-image: linear-gradient(90deg, red, yellow, green); }
+.rad-even  { background-image: radial-gradient(red, yellow, green); }
+.rad-space { background-image: radial-gradient(red 5%, yellow 15%, green 60%); }
+.rad-circle{ background-image: radial-gradient(circle, red, yellow, green); }
+.conic     { background-image: conic-gradient(red, yellow, green); }
+.pie       { width: 200px; height: 200px; border-radius: 50%;
+             background-image: conic-gradient(red 0deg 90deg, yellow 90deg 210deg, green 210deg 360deg); }
+
+/* ---------- TEXT SHADOW (slide 32) ---------- */
+.shadow1 { font-size: 40px; text-shadow: 3px 3px red; }
+.shadow2 { font-size: 40px; text-shadow: 3px 3px 5px blue; }
+.neon {
+  font-size: 40px; color: white; background: #111; padding: 10px;
+  text-shadow: 0 0 5px red, 0 0 20px blue;   /* multiple shadows */
+}
+
+/* ---------- BOX SHADOW (slide 33) ---------- */
+.box1 { box-shadow: 10px 10px grey; }
+.box2 { box-shadow: 10px 10px 15px 2px grey; }
+.box3 { box-shadow: inset 5px 5px 10px grey; }
+.box1, .box2, .box3 { width: 220px; padding: 20px; margin: 25px 0; background: white; }
+</style>
+</head>
+
+<body>
+
+<!-- INLINE CSS (slides 4 and 5): style attribute on one element -->
+<h1 style="color:blue;">CSS - All Notes in One Code</h1>
+<p style="color:red;">This paragraph uses inline CSS (red).</p>
+<h2>1. Border Style (slides 8-13)</h2>
+<div class="b">
+  <p class="dotted">Dotted Border</p>
+  <p class="dashed">Dashed Border</p>
+  <p class="solid">Solid Border</p>
+  <p class="double">Double Border</p>
+  <p class="groove">Groove Border</p>
+  <p class="ridge">Ridge Border</p>
+  <p class="inset">Inset Border</p>
+  <p class="outset">Outset Border</p>
+  <p class="none">No Border</p>
+  <p class="hidden">Hidden Border</p>
+</div>
+
+<h2>2. Border Color, Sides, Shorthand, Rounded (slides 14-15)</h2>
+<p class="sides">Four different border colours</p>
+<p class="individual">Each side has a different style</p>
+<p class="shorthand">Shorthand: border: 3px solid red</p>
+<p class="rounded">Rounded border: border-radius 5px</p>
+
+<h2>3. Margin and Margin Collapse (slides 16-18)</h2>
+<div class="wrap"><p class="margin-box">margin: 25px 50px 75px 100px</p></div>
+<h3 class="collapse1">h3 with margin-bottom 50px</h3>
+<h4 class="collapse2">h4 with margin-top 20px (real gap = 50px)</h4>
+
+<h2>4. Padding and box-sizing (slides 18-20)</h2>
+<div class="pad-content">content-box: total width is more than 300px</div>
+<br>
+<div class="pad-border">border-box: total width stays 300px</div>
+
+<h2>5. Rounded Corners (slides 21-23)</h2>
+<div class="r1">border-radius: 25px</div>
+<div class="r2">15px 50px 30px 5px</div>
+<div class="r3">Elliptical 50px / 25px</div>
+<div class="r4">Oval: 50%</div>
+<div class="circle">Circle</div>
+<h2>6. Gradients (slides 24-31)</h2>
+<div class="grad lin-down">Linear: top to bottom (default)</div>
+<div class="grad lin-up">Linear: to top</div>
+<div class="grad lin-right">Linear: to right</div>
+<div class="grad lin-diag">Linear: to bottom right</div>
+<div class="grad lin-angle">Linear: 90deg, three colours</div>
+<div class="grad rad-even">Radial: evenly spaced stops</div>
+<div class="grad rad-space">Radial: differently spaced stops</div>
+<div class="grad rad-circle">Radial: circle</div>
+<div class="grad conic">Conic: three colours</div>
+<div class="pie"></div>
+
+<h2>7. Text Shadow (slide 32)</h2>
+<p class="shadow1">Red shadow</p>
+<p class="shadow2">Blurred blue shadow</p>
+<p class="neon">Neon glow</p>
+
+<h2>8. Box Shadow (slide 33)</h2>
+<div class="box1">Horizontal and vertical shadow</div>
+<div class="box2">Blur and spread</div>
+<div class="box3">Inset shadow</div>
+
+</body>
+</html>
